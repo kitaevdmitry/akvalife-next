@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
+/* ============================================================
+   AkvaLife — Premium Design Tokens (dark ink / silver / platinum)
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surfaces */
+  --ink: #0a0c10;
+  --ink-2: #0f131a;
+  --ink-3: #161b24;
+  --paper: #ffffff;
+  --paper-soft: #f6f7f9;
+
+  /* Text */
+  --on-dark: #eef1f6;
+  --on-dark-muted: #9aa3b2;
+  --on-light: #11151c;
+  --on-light-muted: #5b6472;
+
+  /* Metals */
+  --silver: #c8cdd6;
+  --silver-hi: #eef1f6;
+  --silver-lo: #8b93a1;
+  --platinum: #dfe3ea;
+
+  /* Accent (water) */
+  --aqua: #6fb6d6;
+  --aqua-deep: #2f6f8f;
+
+  /* Lines / glass */
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --glass: rgba(255, 255, 255, 0.05);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-on-light: var(--on-light);
+  --color-on-light-muted: var(--on-light-muted);
+
+  --color-silver: var(--silver);
+  --color-silver-hi: var(--silver-hi);
+  --color-silver-lo: var(--silver-lo);
+  --color-platinum: var(--platinum);
+  --color-aqua: var(--aqua);
+  --color-aqua-deep: var(--aqua-deep);
+
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Champagne/silver gradient text helper */
+.text-metal {
+  background: linear-gradient(110deg, var(--silver-hi), var(--silver-lo) 45%, var(--silver-hi));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: rgba(111, 182, 214, 0.3);
+  color: #fff;
 }
